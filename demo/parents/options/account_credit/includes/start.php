@@ -14,7 +14,7 @@ require_once __DIR__ . '/../../../../app.php';
 
 Session::is_logged();
 
-if (! school_is('cbl')) {
+if (! school_is('cbl', 'demo')) {
     Route::forbidden();
 }
 
