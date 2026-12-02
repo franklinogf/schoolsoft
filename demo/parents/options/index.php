@@ -26,6 +26,7 @@ $buttons = [
 
 if (school_is('cbl', 'demo')) {
     $buttons[] = ['name' => 'Abono a cuenta', 'link' => 'account_credit/'];
+    $buttons[] = ['name' => 'Abono matrícula', 'link' => 'abono_matricula/'];
 }
 ?>
 <!DOCTYPE html>
