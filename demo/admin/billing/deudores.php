@@ -236,7 +236,7 @@ $tabla12 = DB::table('presupuesto')->whereRaw("year='$year'")->orderBy('codigo')
                                     <div class="row mb-3">
                                         <div class="col">
                                             <div class="custom-control custom-checkbox text-center">
-                                                <input type="checkbox" class="custom-control-input month-checkbox" id="ago" name="ago" value="1">
+                                                <input type="checkbox" class="custom-control-input month-checkbox" id="ago" name="months[]" value="08">
                                                 <label class="custom-control-label font-weight-bold" for="ago">
                                                     <?= $lang->translation('Agosto') ?>
                                                 </label>
@@ -244,7 +244,7 @@ $tabla12 = DB::table('presupuesto')->whereRaw("year='$year'")->orderBy('codigo')
                                         </div>
                                         <div class="col">
                                             <div class="custom-control custom-checkbox text-center">
-                                                <input type="checkbox" class="custom-control-input month-checkbox" id="sep" name="sep" value="1">
+                                                <input type="checkbox" class="custom-control-input month-checkbox" id="sep" name="months[]" value="09">
                                                 <label class="custom-control-label font-weight-bold" for="sep">
                                                     <?= $lang->translation('Septiembre') ?>
                                                 </label>
@@ -252,7 +252,7 @@ $tabla12 = DB::table('presupuesto')->whereRaw("year='$year'")->orderBy('codigo')
                                         </div>
                                         <div class="col">
                                             <div class="custom-control custom-checkbox text-center">
-                                                <input type="checkbox" class="custom-control-input month-checkbox" id="oct" name="oct" value="1">
+                                                <input type="checkbox" class="custom-control-input month-checkbox" id="oct" name="months[]" value="10">
                                                 <label class="custom-control-label font-weight-bold" for="oct">
                                                     <?= $lang->translation('Octubre') ?>
                                                 </label>
@@ -260,7 +260,7 @@ $tabla12 = DB::table('presupuesto')->whereRaw("year='$year'")->orderBy('codigo')
                                         </div>
                                         <div class="col">
                                             <div class="custom-control custom-checkbox text-center">
-                                                <input type="checkbox" class="custom-control-input month-checkbox" id="nov" name="nov" value="1">
+                                                <input type="checkbox" class="custom-control-input month-checkbox" id="nov" name="months[]" value="11">
                                                 <label class="custom-control-label font-weight-bold" for="nov">
                                                     <?= $lang->translation('Noviembre') ?>
                                                 </label>
@@ -268,7 +268,7 @@ $tabla12 = DB::table('presupuesto')->whereRaw("year='$year'")->orderBy('codigo')
                                         </div>
                                         <div class="col">
                                             <div class="custom-control custom-checkbox text-center">
-                                                <input type="checkbox" class="custom-control-input month-checkbox" id="dic" name="dic" value="1">
+                                                <input type="checkbox" class="custom-control-input month-checkbox" id="dic" name="months[]" value="12">
                                                 <label class="custom-control-label font-weight-bold" for="dic">
                                                     <?= $lang->translation('Diciembre') ?>
                                                 </label>
@@ -280,7 +280,7 @@ $tabla12 = DB::table('presupuesto')->whereRaw("year='$year'")->orderBy('codigo')
                                     <div class="row mb-3">
                                         <div class="col">
                                             <div class="custom-control custom-checkbox text-center">
-                                                <input type="checkbox" class="custom-control-input month-checkbox" id="ene" name="ene" value="1">
+                                                <input type="checkbox" class="custom-control-input month-checkbox" id="ene" name="months[]" value="01">
                                                 <label class="custom-control-label font-weight-bold" for="ene">
                                                     <?= $lang->translation('Enero') ?>
                                                 </label>
@@ -288,7 +288,7 @@ $tabla12 = DB::table('presupuesto')->whereRaw("year='$year'")->orderBy('codigo')
                                         </div>
                                         <div class="col">
                                             <div class="custom-control custom-checkbox text-center">
-                                                <input type="checkbox" class="custom-control-input month-checkbox" id="feb" name="feb" value="1">
+                                                <input type="checkbox" class="custom-control-input month-checkbox" id="feb" name="months[]" value="02">
                                                 <label class="custom-control-label font-weight-bold" for="feb">
                                                     <?= $lang->translation('Febrero') ?>
                                                 </label>
@@ -296,7 +296,7 @@ $tabla12 = DB::table('presupuesto')->whereRaw("year='$year'")->orderBy('codigo')
                                         </div>
                                         <div class="col">
                                             <div class="custom-control custom-checkbox text-center">
-                                                <input type="checkbox" class="custom-control-input month-checkbox" id="mar" name="mar" value="1">
+                                                <input type="checkbox" class="custom-control-input month-checkbox" id="mar" name="months[]" value="03">
                                                 <label class="custom-control-label font-weight-bold" for="mar">
                                                     <?= $lang->translation('Marzo') ?>
                                                 </label>
@@ -304,7 +304,7 @@ $tabla12 = DB::table('presupuesto')->whereRaw("year='$year'")->orderBy('codigo')
                                         </div>
                                         <div class="col">
                                             <div class="custom-control custom-checkbox text-center">
-                                                <input type="checkbox" class="custom-control-input month-checkbox" id="abr" name="abr" value="1">
+                                                <input type="checkbox" class="custom-control-input month-checkbox" id="abr" name="months[]" value="04">
                                                 <label class="custom-control-label font-weight-bold" for="abr">
                                                     <?= $lang->translation('Abril') ?>
                                                 </label>
@@ -312,7 +312,7 @@ $tabla12 = DB::table('presupuesto')->whereRaw("year='$year'")->orderBy('codigo')
                                         </div>
                                         <div class="col">
                                             <div class="custom-control custom-checkbox text-center">
-                                                <input type="checkbox" class="custom-control-input month-checkbox" id="may" name="may" value="1">
+                                                <input type="checkbox" class="custom-control-input month-checkbox" id="may" name="months[]" value="05">
                                                 <label class="custom-control-label font-weight-bold" for="may">
                                                     <?= $lang->translation('Mayo') ?>
                                                 </label>
@@ -324,7 +324,7 @@ $tabla12 = DB::table('presupuesto')->whereRaw("year='$year'")->orderBy('codigo')
                                     <div class="row">
                                         <div class="col">
                                             <div class="custom-control custom-checkbox text-center">
-                                                <input type="checkbox" class="custom-control-input month-checkbox" id="jun" name="jun" value="1">
+                                                <input type="checkbox" class="custom-control-input month-checkbox" id="jun" name="months[]" value="06">
                                                 <label class="custom-control-label font-weight-bold" for="jun">
                                                     <?= $lang->translation('Matri/Junio') ?>
                                                 </label>
@@ -332,7 +332,7 @@ $tabla12 = DB::table('presupuesto')->whereRaw("year='$year'")->orderBy('codigo')
                                         </div>
                                         <div class="col">
                                             <div class="custom-control custom-checkbox text-center">
-                                                <input type="checkbox" class="custom-control-input month-checkbox" id="jul" name="jul" value="1">
+                                                <input type="checkbox" class="custom-control-input month-checkbox" id="jul" name="months[]" value="07">
                                                 <label class="custom-control-label font-weight-bold" for="jul">
                                                     <?= $lang->translation('Julio') ?>
                                                 </label>
