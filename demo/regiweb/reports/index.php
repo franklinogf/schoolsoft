@@ -1,26 +1,27 @@
 <?php
 require_once __DIR__ . '/../../app.php';
 
+use App\Models\Teacher;
 use Classes\Route;
 use Classes\Session;
-use Classes\Controllers\Teacher;
+
 use Classes\Lang;
 
 Session::is_logged();
-$teacher = new Teacher(Session::id());
-$classes = $teacher->classes();
+$teacher = Teacher::find(Session::id());
+$classes = $teacher->subjects;
 $lang = new Lang([
-    ["Informes","Reports"],
-    ["Seleccionar informe","Select report"],
-    ["Curso","Class"],
-    ["Verano","Summer"],
-    ["Informe","Report"],
-    ["Ver informe","View report"],
-    ["Semestre","Semester"],
-    ["Finales","Final"],
-    ["Semestre porciento","Semester porcent"],
-    ["Notas en porciento","Grades in percent"],
-    ["Notas en punto decimal","Decimal point grades"]
+    ["Informes", "Reports"],
+    ["Seleccionar informe", "Select report"],
+    ["Curso", "Class"],
+    ["Verano", "Summer"],
+    ["Informe", "Report"],
+    ["Ver informe", "View report"],
+    ["Semestre", "Semester"],
+    ["Finales", "Final"],
+    ["Semestre porciento", "Semester porcent"],
+    ["Notas en porciento", "Grades in percent"],
+    ["Notas en punto decimal", "Decimal point grades"]
 ]);
 ?>
 <!DOCTYPE html>

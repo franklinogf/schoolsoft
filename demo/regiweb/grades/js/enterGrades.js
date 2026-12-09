@@ -13,7 +13,15 @@ $(function () {
 
   $('.grade,.bonus').change(function (event) {
     const parentTr = $(this).parents('tr')
+    if ($(this).hasClass('grade')) {
+      limitToAssignedValue($(this), parentTr.find('.grade').index(this) + 1)
+    }
     calculate(parentTr, _cppd)
+  })
+
+  // Examen final: el tope es el Valor 1
+  $('.ex2,.ex4').change(function () {
+    limitToAssignedValue($(this), 1)
   })
 
   $('.grade').keydown(function (event) {
@@ -227,6 +235,19 @@ $(function () {
   })
 
   /* -------------------------------- functions ------------------------------- */
+  // Una nota no puede ser mayor que el "Valor" asignado a su columna (sin valor no hay tope)
+  function limitToAssignedValue(input, valueNumber) {
+    const max = parseFloat($('#values').find(`#val${valueNumber}`).val())
+    const grade = input.val().trim()
+    if (!max || max <= 0 || grade === '' || isNaN(grade)) return
+    if (+grade > max) {
+      input.val(max)
+      Toast.fire({
+        icon: 'warning',
+        title: `La nota no puede ser mayor que ${max}`
+      })
+    }
+  }
   function init() {
     console.info('Iniciando calculos...')
     $.each(_allGrades, function (index, tr) {
