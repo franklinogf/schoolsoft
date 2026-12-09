@@ -123,7 +123,7 @@ function findValue(string $table, Classes $grade)
         ['year', $year]
     ])->first();
 }
-function findValueFor($table, $student)
+function findValueFor(string $table, Classes $student)
 {
     global $_class;
     global $year;
@@ -352,9 +352,9 @@ $canEdit = true; //Carbon::now()->betweenIncluded($school->{$_dates[0]}, $school
                                             $_student = findValue(GradePageEnum::SHORT_TESTS->getTableName(), $grade);
                                             $pcor = $_student?->{'por' . $_trimester->getNumber()};
                                         } else {
-                                            $tdia = $grade?->{GradePageEnum::DAILY_WORKS->getShortColumn(1)} ? '100' : '';
-                                            $tlib = $grade?->{GradePageEnum::NOTEBOOK_WORKS->getShortColumn(1)} ? '100' : '';
-                                            $pcor = $grade?->{GradePageEnum::SHORT_TESTS->getShortColumn(1)} ? '100' : '';
+                                            $tdia = $grade?->{GradePageEnum::DAILY_WORKS->getShortColumn($_trimester->getNumber())} ? '100' : '';
+                                            $tlib = $grade?->{GradePageEnum::NOTEBOOK_WORKS->getShortColumn($_trimester->getNumber())} ? '100' : '';
+                                            $pcor = $grade?->{GradePageEnum::SHORT_TESTS->getShortColumn($_trimester->getNumber())} ? '100' : '';
                                         }
                                     ?>
                                         <?php if ($sumTrimester && ($_trimesterNumber === 2 || $_trimesterNumber === 4)): ?>
