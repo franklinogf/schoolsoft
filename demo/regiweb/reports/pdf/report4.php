@@ -1,32 +1,38 @@
 <?php
 require_once __DIR__ . '/../../../app.php';
 
-use Classes\Controllers\Student;
+use App\Models\Admin;
+use App\Models\Classes;
+use App\Models\Student;
+use App\Models\Teacher;
+use App\Services\SchoolService;
+
 use Classes\PDF;
 use Classes\Session;
-use Classes\DataBase\DB;
-use Classes\Controllers\Teacher;
+use Illuminate\Database\Capsule\Manager as DB;
 use Classes\Util;
 
+Session::is_logged();
 global $_class;
 global $_trimester;
 global $_report;
 global $_title;
 global $_table;
-$summer = ($_report === 'V-nota') ? '2' : false;
-$teacher = new Teacher(Session::id());
-Session::is_logged();
+$summer = ($_report === 'V-Nota') ? '2' : false;
+$schoolInfo = Admin::primaryAdmin();
+$year = SchoolService::getCurrentYear();
+$teacher = Teacher::find(Session::id());
 $data = DB::table($_table)->where([
     ['curso', $_class],
-    ['year', $teacher->info('year')],
+    ['year', $year],
     ['id', Session::id()],
     ['verano', $summer]
 ])->orderBy('apellidos')->first();
 
-$students = new Student();
-$students = $students->findByClass($_class, $_table, $summer);
+$students = Classes::query()->table($_table)->ofClass($_class)->get();
 
 $columns = [
+    // [0] sutri "NO" (trimestres acumulativos), [1] el resto; sem1/sem2 se guardan en enterGrades
     "Semestre-1" => [
         ["nota1", "con1", "nota2", "con2", "ex1", "nota2"],
         ["nota1", "con1", "nota2", "con2", "ex1", "sem1"]
@@ -39,18 +45,15 @@ $columns = [
 ];
 
 $titles = [
-    "Semestre-1" => ["T-1", "C-1", "T-2", "C-2", 'Exa', $lang->translation('Nota')],
-    "Semestre-2" => ["T-3", "C-3", "T-4", "C-4", 'Exa', $lang->translation('Nota')],
+    "Semestre-1" => ["T-1", "C-1", "T-2", "C-2", 'Exa', 'Nota'],
+    "Semestre-2" => ["T-3", "C-3", "T-4", "C-4", 'Exa', 'Nota'],
     "V-Nota" => [
         'es' => ['N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'Bn', 'TPA', '%', 'Nta', 'Con', 'Au', 'Ta', 'Com'],
         'en' => ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'Bn', 'TPA', '%', 'GRD', 'Con', 'Au', 'Ta', 'Com'],
     ]
 ];
 
-$lang->AddTranslation([
-    ["Semestre 1", "Semester 1"],
-    ["Semestre 2", "Semester 2"],
-]);
+
 
 $pdf = new PDF();
 $pdf->footer = false;
@@ -71,11 +74,11 @@ $pdf->Cell(25, 5, $lang->translation("Trimestre"), 1, 0, 'C', true);
 $pdf->Cell(25, 5, $lang->translation("Fecha"), 1, 1, 'C', true);
 
 $pdf->SetFont('Arial', '', 7);
-$pdf->Cell(50, 5, utf8_decode($teacher->fullName()), 1, 0, 'C');
+$pdf->Cell(50, 5, $teacher->fullName, 1, 0, 'C');
 $pdf->Cell(18, 5, $data->curso, 1, 0, 'C');
-$pdf->Cell(40, 5, utf8_decode($data->descripcion), 1, 0, 'C');
-$pdf->Cell(20, 5, number_format($teacher->classCredit($_class), 2), 1, 0, 'C');
-$pdf->Cell(20, 5, count($students), 1, 0, 'C');
+$pdf->Cell(40, 5, $data->descripcion, 1, 0, 'C');
+$pdf->Cell(20, 5, number_format(0, 2), 1, 0, 'C');
+$pdf->Cell(20, 5, $students->count(), 1, 0, 'C');
 $pdf->Cell(25, 5, $lang->trimesterTranslation($_trimester), 1, 0, 'C');
 $pdf->Cell(25, 5, Util::formatDate(Util::date()), 1, 1, 'C');
 
@@ -95,8 +98,8 @@ foreach ($_titles as $index => $title) {
 
 $pdf->SetFont('Arial', '', 7);
 foreach ($students as $student) {
-    $pdf->Cell(50, 5, utf8_decode($student->apellidos), 1);
-    $pdf->Cell(40, 5, utf8_decode($student->nombre), 1);
+    $pdf->Cell(50, 5, $student->apellidos, 1);
+    $pdf->Cell(40, 5, $student->nombre, 1);
     if ($_report === 'V-Nota') {
         foreach ($columns[$_report] as $index => $column) {
             if (count($columns[$_report]) === ($index + 1)) {
@@ -106,7 +109,7 @@ foreach ($students as $student) {
             }
         }
     } else {
-        $number = $teacher->info('sutri') === "NO" ? 0 : 1;
+        $number = $schoolInfo->sutri === "NO" ? 0 : 1;
         foreach ($columns[$_report][$number] as $index => $column) {
             if (count($columns[$_report][$number]) === ($index + 1)) {
                 $pdf->Cell(10, 5, $student->{$column}, 1, 1, 'C');
@@ -122,7 +125,7 @@ $value = DB::table('valores')->where([
     ['curso', $_class],
     ['trimestre', $_trimester],
     ['nivel', $_report],
-    ['year', $teacher->info('year')]
+    ['year', $year]
 ])->first();
 
 
@@ -141,7 +144,7 @@ if ($value) {
         $first = $i * 1;
         if ($value->{"val$first"}) {
             $pdf->Cell(20, 4, Util::formatDate($value->{"fec$first"}), 1, 0, 'C');
-            $pdf->Cell(70, 4, utf8_decode($value->{"tema$first"}), 1, 0);
+            $pdf->Cell(70, 4, $value->{"tema$first"}, 1, 0);
             $pdf->Cell(10, 4, $value->{"val$first"}, 1, 0, 'C');
         } else {
             $pdf->Cell(20, 4, '', 1, 0);
@@ -151,7 +154,7 @@ if ($value) {
         $second = $i * 2;
         if ($value->{"val$second"}) {
             $pdf->Cell(20, 4, Util::formatDate($value->{"fec$second"}), 1, 0, 'C');
-            $pdf->Cell(70, 4, utf8_decode($value->{"tema$second"}), 1, 0);
+            $pdf->Cell(70, 4, $value->{"tema$second"}, 1, 0);
             $pdf->Cell(10, 4, $value->{"val$second"}, 1, 1, 'C');
         } else {
             $pdf->Cell(20, 4, '', 1, 0);
