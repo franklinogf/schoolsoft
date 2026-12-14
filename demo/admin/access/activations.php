@@ -39,6 +39,38 @@ $year = SchoolService::getCurrentYear();
 $students = Student::query()->with(['family'])->get();
 $budgets = DB::table('presupuesto')->where('year', $year)->get();
 
+if (isset($_POST['save'])) {
+    $updates = [
+        'men_inac' => htmlspecialchars($_POST['message']),
+        'inactivo' => $_POST['lock'],
+        'dia_vence' => $_POST['expireDay'],
+        'bloqueoauto' => $_POST['automaticLock'],
+        'des1' => $_POST['code1'],
+        'des2' => $_POST['code2'],
+        'des3' => $_POST['code3'],
+    ];
+
+    Admin::primaryAdmin()->update($updates);
+} else if (isset($_POST['search'])) {
+
+    $school = Admin::primaryAdmin();
+    echo Util::toJson([
+        'message' => $school->men_inac,
+        'lock' => $school->inactivo,
+        'expireDay' => $school->dia_vence,
+        'automaticLock' => $school->bloqueoauto,
+        'code1' => $school->des1,
+        'code2' => $school->des2,
+        'code3' => $school->des3,
+    ]);
+} else if (isset($_POST['check'])) {
+
+    // AJUSTE: Ahora acepta múltiples IDs separados por coma
+    $ids = explode(',', $_POST['check']);
+    foreach ($ids as $id) {
+        Family::query()->find(trim($id))->update(['activo' => $_POST['value']]);
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="<?= __LANG ?>">
@@ -64,11 +96,10 @@ $budgets = DB::table('presupuesto')->where('year', $year)->get();
                 <table class="dataTable table table-sm table-pointer table-striped table-hover cell-border shadow">
                     <thead class="bg-gradient-primary bg-primary border-0">
                         <tr class="checkbox">
-                            <th style=" width: 1px;">
-                                <!-- <div class="custom-control custom-checkbox">
-                                    <input class="custom-control-input bg-success checkAll" type="checkbox" id="check1">
-                                    <label class="custom-control-label" for="check1"></label>
-                                </div> -->
+                            <!-- Checkbox Seleccionar todo -->
+                            <th style="width: 1%;">
+                                <input type="checkbox" class="checkAll" id="checkAll">
+                                <label for="checkAll"></label>
                             </th>
                             <th><?= $lang->translation("Apellidos") ?></th>
                             <th><?= $lang->translation("Nombre") ?></th>
@@ -222,6 +253,28 @@ $budgets = DB::table('presupuesto')->where('year', $year)->get();
 
             $("#automaticLock").on('change', function(e) {
                 $("#code1,#code2,#code3").prop('disabled', $(this).val() === 'Si' ? false : true);
+            });
+
+            // &#9989; NUEVO: Manejador para checkbox "Seleccionar todo" que también guarda en BD
+            $(document).on('change', '#checkAll', function() {
+                // 1. Actualizar visualmente todos los checkboxes
+                $('.check').prop('checked', this.checked);
+
+                // 2. Determinar el valor (Activo/Inactivo) basado en el estado actual
+                const value = this.checked ? 'Inactivo' : 'Activo';
+
+                // 3. Recolectar todos los IDs de los checkboxes
+                const ids = $('.check').map(function() {
+                    return $(this).data('id');
+                }).get().join(',');
+
+                // 4. Enviar AJAX a la base de datos
+                $.post(includeThisFile(), {
+                    check: ids, // Enviará todos los IDs separados por coma
+                    value: value // Valor consistente para todos
+                }, function(data, textStatus, xhr) {
+                    console.log('Guardado masivo:', data);
+                });
             });
 
             $('.dataTable tbody').on('change', '[type=checkbox].check', function(e) {
