@@ -96,10 +96,14 @@ foreach ($result as $row) {
             ['codigo', $_POST['cods']]
         ])->orderBy('codigo')->get();
     }
+    $fec = "";
+    if ($_POST['sem'] == 'S') {
+        $fec = " and fecha_d < '2026-12-31' ";
+    }
     foreach ($result2 as $row2) {
         $deu = 0;
         $pag = 0;
-        $result3 = DB::table('pagos')->whereRaw("id='$row->id' and codigo='$row2->codigo' and year='$year' and baja=''")->get();
+        $result3 = DB::table('pagos')->whereRaw("id='$row->id' and codigo='$row2->codigo' and year='$year' and baja='' $fec")->get();
         foreach ($result3 as $row3) {
             $deu = $deu + $row3->deuda;
             $pag = $pag + $row3->pago;
