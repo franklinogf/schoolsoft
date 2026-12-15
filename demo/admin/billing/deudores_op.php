@@ -28,7 +28,8 @@ $lang = new Lang([
     ['Recibo', 'Receipt'],
     ['Giro', 'Money Order'],
     ['Tarjeta C.', 'Credit Card'],
-    ['', ''],
+    ['Todo el año', 'All year'],
+    ['Semestre 1', 'Semester 1'],
 ]);
 $school = new School(Session::id());
 $year = $school->info('year2');
@@ -101,6 +102,17 @@ $result2 = DB::table('presupuesto')->where([
                         <tr>
                             <td>&nbsp;</td>
                         </tr>
+                        <tr>
+                            <td><strong><?= $lang->translation("Selección") ?></strong></td>
+                        </tr>
+                        <tr>
+                            <td><select name="sem" style="width: 259px">
+                                    <option value="T"><?= $lang->translation("Todos el año") ?></option>
+                                    <option value="S"><?= $lang->translation("Semestre 1") ?></option>
+                                </select></td>
+                        </tr>
+
+
                     </table>
                     <p>&nbsp;</p>
                     <button name='Submit1' type="submit" class="btn btn-primary d-block mx-auto">
