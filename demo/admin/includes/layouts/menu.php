@@ -3,10 +3,10 @@
 use Classes\Route;
 use Classes\Session;
 
-
 $pathFile = Route::pathFolder();
 
 ?>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
 <nav class="navbar navbar-expand-xl navbar-dark bg-gradient-secondary bg-secondary">
   <span class="navbar-brand mr-5">
     <a href="<?= Route::url('/admin/home.php') ?>">
@@ -25,7 +25,13 @@ $pathFile = Route::pathFolder();
         <a class="nav-link" href="<?= Route::url('/admin/access') ?>"><?= __('Acceso') ?></a>
       </li>
       <li class="nav-item <?= $pathFile === 'billing' ? 'active' : '' ?>">
-        <a class="nav-link" href="<?= Route::url('/admin/billing/') ?>"><?= __('Cuentas por cobrar') ?></a>
+        <?php if (school_is('demo')) {
+        ?>
+          <a class="nav-link" href="<?= Route::url('/admin/contabilidad.php') ?>"><?= __('Contabilidad') ?></a>
+        <?php } else { ?>
+          <a class="nav-link" href="<?= Route::url('/admin/billing/') ?>"><?= __('Cuentas por cobrar') ?></a>
+        <?php } ?>
+
       </li>
       <li class="nav-item <?= $pathFile === 'messages' ? 'active' : '' ?>">
         <a class="nav-link" href="<?= Route::url('/admin/messages/') ?>"><?= __('Mensajes') ?></a>
